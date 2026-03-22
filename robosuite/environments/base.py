@@ -624,7 +624,8 @@ class MujocoEnv(metaclass=EnvMeta):
             str: Edited xml file as string
         """
 
-        path = os.path.split(robosuite.__file__)[0]
+        # Inner package root: .../robosuite/robosuite/environments/<this file>
+        path = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
         path_split = path.split("/")
 
         # replace mesh and texture file paths

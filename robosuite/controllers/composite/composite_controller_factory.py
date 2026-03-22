@@ -9,6 +9,8 @@ from robosuite.controllers.composite.composite_controller import REGISTERED_COMP
 from robosuite.controllers.parts.controller_factory import load_part_controller_config
 from robosuite.utils.log_utils import ROBOSUITE_DEFAULT_LOGGER
 
+_PKG_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+
 
 def validate_composite_controller_config(config: dict):
     # Check top-level keys
@@ -54,7 +56,7 @@ def refactor_composite_controller_config(controller_config, robot_type, arms):
     if not is_part_controller_config(controller_config):
         return controller_config
 
-    config_dir = pathlib.Path(robosuite.__file__).parent / "controllers/config/robots/"
+    config_dir = _PKG_ROOT / "controllers/config/robots/"
     name = robot_type.lower()
     configs = os.listdir(config_dir)
     if f"default_{name}.json" in configs:
@@ -91,13 +93,9 @@ def load_composite_controller_config(controller: Optional[str] = None, robot: Op
         assert robot is not None, "If controller is None, robot must be specified."
         # Load robot's controller
         robot_name = _get_robot_name(robot)
-        controller_fpath = (
-            pathlib.Path(robosuite.__file__).parent / f"controllers/config/robots/default_{robot_name}.json"
-        )
+        controller_fpath = _PKG_ROOT / f"controllers/config/robots/default_{robot_name}.json"
         if not os.path.exists(controller_fpath):
-            controller_fpath = (
-                pathlib.Path(robosuite.__file__).parent / "controllers/config/default/composite/basic.json"
-            )
+            controller_fpath = _PKG_ROOT / "controllers/config/default/composite/basic.json"
     elif isinstance(controller, str):
         if controller.endswith(".json"):
             # Use the specified path directly
@@ -109,7 +107,7 @@ def load_composite_controller_config(controller: Optional[str] = None, robot: Op
             # Load from robosuite/controllers/config/default/composite/
             controller_name = controller.lower()
             controller_fpath = (
-                pathlib.Path(robosuite.__file__).parent / f"controllers/config/default/composite/{controller_name}.json"
+                _PKG_ROOT / f"controllers/config/default/composite/{controller_name}.json"
             )
     else:
         raise ValueError("Controller must be None or a string.")

@@ -1,3 +1,6 @@
+# Set first so circular imports (e.g. environments/base.py -> import robosuite) see a valid version.
+__version__ = "1.5.2"
+
 from robosuite.environments.base import make
 
 # Manipulation environments
@@ -41,7 +44,6 @@ except:
         "Could not load the mink-based whole-body IK. Make sure you install related import properly (e.g. pip install mink==0.0.5), otherwise you will not be able to use the default IK controller setting for GR1 robot."
     )
 
-__version__ = "1.5.2"
 __logo__ = """
       ;     /        ,--.
      ["]   ["]  ,<  |__**|
